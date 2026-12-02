@@ -16,7 +16,10 @@ from PIL import Image
 # GEMINI CONFIGURATION
 # ============================================================
 
-API_KEY = os.getenv("GOOGLE_API_KEY")
+try:
+    API_KEY = st.secrets["GOOGLE_API_KEY"]
+except (KeyError, FileNotFoundError):
+    API_KEY = os.getenv("GOOGLE_API_KEY")
 
 if not API_KEY:
     st.error("GOOGLE_API_KEY was not found. Please check your .env file.")
